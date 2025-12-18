@@ -1,14 +1,709 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساعد التوجيه الدراسي مع فرع الفن</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f9ff;
+            color: #333;
+            text-align: right;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8fafc;
+        }
+        
+        .critere {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border-right: 4px solid #3498db;
+        }
+        
+        .slider-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 15px;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #ddd;
+            outline: none;
+        }
+        
+        .value-display {
+            text-align: center;
+            font-weight: bold;
+            color: #2980b9;
+            min-width: 50px;
+        }
+        
+        .resultats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .resultats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .option {
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .option:hover {
+            transform: translateY(-5px);
+        }
+        
+        .recommandation {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        .score-bar {
+            height: 15px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            margin: 8px 0;
+            overflow: hidden;
+        }
+        
+        .score-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .notes-input {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .notes-input {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .note-input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #2980b9;
+        }
+        
+        .comparaison {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+        
+        .details-option {
+            font-size: 0.8em;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+        
+        .dominant {
+            border: 3px solid gold !important;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            position: relative;
+        }
+        
+        .dominant::after {
+            content: "★ مُوصَى به";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background: gold;
+            color: #333;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <div class="container">
+        <h1>🎨 مساعد التوجيه الدراسي - 4 مجالات</h1>
+        
+        <div class="section">
+            <h2>1. قيّم مهاراتك (من 100)</h2>
+            <div class="notes-input">
+                <div>
+                    <label>الأدب:</label>
+                    <input type="number" id="note-lit" class="note-input" min="0" max="100" value="85">
+                </div>
+                <div>
+                    <label>العلوم:</label>
+                    <input type="number" id="note-sci" class="note-input" min="0" max="100" value="70">
+                </div>
+                <div>
+                    <label>التقنية:</label>
+                    <input type="number" id="note-tech" class="note-input" min="0" max="100" value="60">
+                </div>
+                <div>
+                    <label>الفن:</label>
+                    <input type="number" id="note-art" class="note-input" min="0" max="100" value="80">
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>2. اضبط أهمية المعايير</h2>
+            
+            <div class="critere">
+                <h3>المهارات الشخصية</h3>
+                <p>إلى أي مدى ترغب في استخدام قدراتك الحالية؟</p>
+                <div class="slider-container">
+                    <span>قليل الأهمية</span>
+                    <input type="range" id="poids-competences" min="0" max="100" value="25">
+                    <div class="value-display">25%</div>
+                </div>
+            </div>
+            
+            <div class="critere">
+                <h3>آفاق التوظيف</h3>
+                <p>أهمية الفرص الوظيفية والاستقرار</p>
+                <div class="slider-container">
+                    <span>قليل الأهمية</span>
+                    <input type="range" id="poids-emploi" min="0" max="100" value="25">
+                    <div class="value-display">25%</div>
+                </div>
+            </div>
+            
+            <div class="critere">
+                <h3>الاهتمام الشخصي</h3>
+                <p>أهمية القيام بما يثير شغفك</p>
+                <div class="slider-container">
+                    <span>قليل الأهمية</span>
+                    <input type="range" id="poids-interet" min="0" max="100" value="25">
+                    <div class="value-display">25%</div>
+                </div>
+            </div>
+            
+            <div class="critere">
+                <h3>الإبداع المطلوب</h3>
+                <p>أهمية التعبير الفني والإبداعي</p>
+                <div class="slider-container">
+                    <span>قليل الأهمية</span>
+                    <input type="range" id="poids-creativite" min="0" max="100" value="25">
+                    <div class="value-display">25%</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button onclick="normaliserPoids()">موازنة الأوزان تلقائياً</button>
+                <button onclick="resetValues()">إعادة التعيين</button>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>3. النتائج والتوصية</h2>
+            
+            <div class="resultats">
+                <div class="option" id="option-lit" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                    <div>
+                        <h3>📚 الأدب</h3>
+                        <div>النتيجة: <span id="score-lit">0</span>/100</div>
+                        <div class="score-bar">
+                            <div class="score-fill" id="bar-lit" style="background: #f5576c; width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="details-option" id="detail-lit"></div>
+                </div>
+                
+                <div class="option" id="option-sci" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+                    <div>
+                        <h3>🔬 العلوم</h3>
+                        <div>النتيجة: <span id="score-sci">0</span>/100</div>
+                        <div class="score-bar">
+                            <div class="score-fill" id="bar-sci" style="background: #00f2fe; width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="details-option" id="detail-sci"></div>
+                </div>
+                
+                <div class="option" id="option-tech" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white;">
+                    <div>
+                        <h3>⚙️ التقنية</h3>
+                        <div>النتيجة: <span id="score-tech">0</span>/100</div>
+                        <div class="score-bar">
+                            <div class="score-fill" id="bar-tech" style="background: #38f9d7; width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="details-option" id="detail-tech"></div>
+                </div>
+                
+                <div class="option" id="option-art" style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); color: #333;">
+                    <div>
+                        <h3>🎨 الفن</h3>
+                        <div>النتيجة: <span id="score-art">0</span>/100</div>
+                        <div class="score-bar">
+                            <div class="score-fill" id="bar-art" style="background: #ff6b6b; width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="details-option" id="detail-art"></div>
+                </div>
+            </div>
+            
+            <div class="recommandation" id="recommandation">
+                الأداة تحسب توصيتك...
+            </div>
+        </div>
+        
+        <div class="comparaison">
+            <h2>📊 تحليل مقارن مفصل</h2>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 15px; min-width: 600px;">
+                <thead>
+                    <tr style="background: #3498db; color: white;">
+                        <th style="padding: 10px; text-align: right;">المعيار</th>
+                        <th style="padding: 10px; text-align: center;">الأدب</th>
+                        <th style="padding: 10px; text-align: center;">العلوم</th>
+                        <th style="padding: 10px; text-align: center;">التقنية</th>
+                        <th style="padding: 10px; text-align: center;">الفن</th>
+                    </tr>
+                </thead>
+                <tbody id="comparaison-table">
+                    <!-- سيتم ملؤه بواسطة JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section" style="margin-top: 30px;">
+            <h2>🎭 وصف المجالات</h2>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                <div style="padding: 15px; background: rgba(245, 87, 108, 0.1); border-radius: 8px;">
+                    <h4>📚 الأدب</h4>
+                    <p><strong>الخصائص:</strong> التواصل، التحليل النصي، الإبداع الأدبي، اللغات، الفلسفة</p>
+                    <p><strong>المخرجات:</strong> التدريس، الصحافة، النشر، الترجمة، الاتصال</p>
+                </div>
+                <div style="padding: 15px; background: rgba(0, 242, 254, 0.1); border-radius: 8px;">
+                    <h4>🔬 العلوم</h4>
+                    <p><strong>الخصائص:</strong> العقل التحليلي، الدقة المنهجية، البحث العلمي، الرياضيات</p>
+                    <p><strong>المخرجات:</strong> البحث، الهندسة، الطب، التدريس، علم البيانات</p>
+                </div>
+                <div style="padding: 15px; background: rgba(56, 249, 215, 0.1); border-radius: 8px;">
+                    <h4>⚙️ التقنية</h4>
+                    <p><strong>الخصائص:</strong> البراغماتية، الحس العملي، حل المشكلات الملموسة، التكنولوجيا</p>
+                    <p><strong>المخرجات:</strong> الهندسة المدنية، المعلوماتية، الإلكترونيات، الصيانة، الإنتاج</p>
+                </div>
+                <div style="padding: 15px; background: rgba(255, 107, 107, 0.1); border-radius: 8px;">
+                    <h4>🎨 الفن</h4>
+                    <p><strong>الخصائص:</strong> الإبداع الفني، التعبير الشخصي، الحس الجمالي، الخيال</p>
+                    <p><strong>المخرجات:</strong> التصميم، الفنون التشكيلية، الموسيقى، السينما، العمارة، فنون الأداء</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // البيانات الأساسية الموسعة مع الفن
+        const donnees = {
+            perspectives: {
+                'الأدب': 65,
+                'العلوم': 85,
+                'التقنية': 90,
+                'الفن': 70  // الآفاق الفنية
+            },
+            interetBase: {
+                'الأدب': 90,
+                'العلوم': 75,
+                'التقنية': 65,
+                'الفن': 95  // الاهتمام الفني
+            },
+            creativite: {
+                'الأدب': 80,   // الإبداع الأدبي
+                'العلوم': 40,  // الإبداع العلمي
+                'التقنية': 60, // الإبداع التقني
+                'الفن': 95     // الإبداع الفني
+            }
+        };
+
+        // عناصر DOM
+        const sliders = {
+            competences: document.getElementById('poids-competences'),
+            emploi: document.getElementById('poids-emploi'),
+            interet: document.getElementById('poids-interet'),
+            creativite: document.getElementById('poids-creativite')
+        };
+
+        const notes = {
+            lit: document.getElementById('note-lit'),
+            sci: document.getElementById('note-sci'),
+            tech: document.getElementById('note-tech'),
+            art: document.getElementById('note-art')
+        };
+
+        // التهيئة
+        document.addEventListener('DOMContentLoaded', function() {
+            calculerEtAfficher();
+            
+            // مستمعو الأحداث للمنزلقات
+            Object.values(sliders).forEach(slider => {
+                slider.addEventListener('input', function() {
+                    updateSliderValue(this);
+                    calculerEtAfficher();
+                });
+            });
+            
+            // مستمعو الأحداث للدرجات
+            Object.values(notes).forEach(input => {
+                input.addEventListener('input', calculerEtAfficher);
+            });
+        });
+
+        function updateSliderValue(slider) {
+            const display = slider.nextElementSibling;
+            display.textContent = slider.value + '%';
+        }
+
+        function normaliserPoids() {
+            const total = parseInt(sliders.competences.value) + 
+                         parseInt(sliders.emploi.value) + 
+                         parseInt(sliders.interet.value) +
+                         parseInt(sliders.creativite.value);
+            
+            if (total === 0) {
+                // القيم الافتراضية المتوازنة
+                sliders.competences.value = 25;
+                sliders.emploi.value = 25;
+                sliders.interet.value = 25;
+                sliders.creativite.value = 25;
+            } else {
+                sliders.competences.value = Math.round(parseInt(sliders.competences.value) / total * 100);
+                sliders.emploi.value = Math.round(parseInt(sliders.emploi.value) / total * 100);
+                sliders.interet.value = Math.round(parseInt(sliders.interet.value) / total * 100);
+                // حساب الباقي للإبداع
+                const reste = 100 - sliders.competences.value - sliders.emploi.value - sliders.interet.value;
+                sliders.creativite.value = reste > 0 ? reste : 0;
+            }
+            
+            // تحديث العروض
+            updateSliderValue(sliders.competences);
+            updateSliderValue(sliders.emploi);
+            updateSliderValue(sliders.interet);
+            updateSliderValue(sliders.creativite);
+            
+            calculerEtAfficher();
+        }
+
+        function resetValues() {
+            // إعادة تعيين الدرجات
+            notes.lit.value = 85;
+            notes.sci.value = 70;
+            notes.tech.value = 60;
+            notes.art.value = 80;
+            
+            // إعادة تعيين الأوزان
+            sliders.competences.value = 25;
+            sliders.emploi.value = 25;
+            sliders.interet.value = 25;
+            sliders.creativite.value = 25;
+            
+            // تحديث العروض
+            updateSliderValue(sliders.competences);
+            updateSliderValue(sliders.emploi);
+            updateSliderValue(sliders.interet);
+            updateSliderValue(sliders.creativite);
+            
+            calculerEtAfficher();
+        }
+
+        function calculerEtAfficher() {
+            // استرجاع الأوزان
+            const poids = {
+                competences: parseInt(sliders.competences.value) / 100,
+                emploi: parseInt(sliders.emploi.value) / 100,
+                interet: parseInt(sliders.interet.value) / 100,
+                creativite: parseInt(sliders.creativite.value) / 100
+            };
+
+            // استرجاع درجات المهارات
+            const competences = {
+                'الأدب': parseInt(notes.lit.value),
+                'العلوم': parseInt(notes.sci.value),
+                'التقنية': parseInt(notes.tech.value),
+                'الفن': parseInt(notes.art.value)
+            };
+
+            // حساب النتائج لكل مجال
+            const scores = {};
+            const details = {};
+            
+            const domaines = ['الأدب', 'العلوم', 'التقنية', 'الفن'];
+            
+            domaines.forEach(domaine => {
+                const scoreCompetences = competences[domaine];
+                const scoreEmploi = donnees.perspectives[domaine];
+                const scoreInteret = donnees.interetBase[domaine];
+                const scoreCreativite = donnees.creativite[domaine];
+                
+                // حساب النتيجة الإجمالية الموزونة
+                const scoreTotal = 
+                    scoreCompetences * poids.competences +
+                    scoreEmploi * poids.emploi +
+                    scoreInteret * poids.interet +
+                    scoreCreativite * poids.creativite;
+                
+                scores[domaine] = Math.round(scoreTotal);
+                
+                // تخزين التفاصيل للعرض
+                details[domaine] = {
+                    competences: scoreCompetences,
+                    emploi: scoreEmploi,
+                    interet: scoreInteret,
+                    creativite: scoreCreativite
+                };
+            });
+
+            // عرض النتائج
+            afficherResultats(scores, details, poids, domaines);
+            afficherComparaison(details, poids, domaines);
+            afficherRecommandation(scores, domaines);
+        }
+
+        function afficherResultats(scores, details, poids, domaines) {
+            let meilleurScore = 0;
+            let meilleurDomaine = '';
+            
+            // تحديث كل مجال
+            domaines.forEach(domaine => {
+                const score = scores[domaine];
+                const detail = details[domaine];
+                
+                // تحديث النتائج المعروضة
+                const domaineKey = domaine === 'الأدب' ? 'lit' : 
+                                 domaine === 'العلوم' ? 'sci' : 
+                                 domaine === 'التقنية' ? 'tech' : 'art';
+                document.getElementById(`score-${domaineKey}`).textContent = score;
+                
+                // تحديث أشرطة التقدم
+                const bar = document.getElementById(`bar-${domaineKey}`);
+                if (bar) {
+                    bar.style.width = score + '%';
+                }
+                
+                // تحديث التفاصيل
+                const detailElement = document.getElementById(`detail-${domaineKey}`);
+                if (detailElement) {
+                    detailElement.innerHTML = `
+                        مهارات: ${detail.competences} × ${(poids.competences*100).toFixed(0)}%<br>
+                        توظيف: ${detail.emploi} × ${(poids.emploi*100).toFixed(0)}%<br>
+                        اهتمام: ${detail.interet} × ${(poids.interet*100).toFixed(0)}%<br>
+                        إبداع: ${detail.creativite} × ${(poids.creativite*100).toFixed(0)}%
+                    `;
+                }
+                
+                // العثور على أفضل نتيجة
+                if (score > meilleurScore) {
+                    meilleurScore = score;
+                    meilleurDomaine = domaine;
+                }
+            });
+            
+            // تسليط الضوء على التوصية
+            domaines.forEach(domaine => {
+                const domaineKey = domaine === 'الأدب' ? 'lit' : 
+                                 domaine === 'العلوم' ? 'sci' : 
+                                 domaine === 'التقنية' ? 'tech' : 'art';
+                const option = document.getElementById(`option-${domaineKey}`);
+                if (domaine === meilleurDomaine) {
+                    option.classList.add('dominant');
+                } else {
+                    option.classList.remove('dominant');
+                }
+            });
+        }
+
+        function afficherComparaison(details, poids, domaines) {
+            const tableBody = document.getElementById('comparaison-table');
+            tableBody.innerHTML = '';
+            
+            const criteres = [
+                {nom: 'مهاراتك', key: 'competences', poids: poids.competences},
+                {nom: 'آفاق التوظيف', key: 'emploi', poids: poids.emploi},
+                {nom: 'الاهتمام الشخصي', key: 'interet', poids: poids.interet},
+                {nom: 'الإبداع المطلوب', key: 'creativite', poids: poids.creativite}
+            ];
+            
+            // الألوان لكل مجال
+            const couleurs = {
+                'الأدب': 'rgba(245, 87, 108, 0.1)',
+                'العلوم': 'rgba(0, 242, 254, 0.1)',
+                'التقنية': 'rgba(56, 249, 215, 0.1)',
+                'الفن': 'rgba(255, 107, 107, 0.1)'
+            };
+            
+            criteres.forEach(critere => {
+                const tr = document.createElement('tr');
+                tr.style.borderBottom = '1px solid #ddd';
+                
+                let html = `
+                    <td style="padding: 10px;">
+                        ${critere.nom}
+                        <br><small>الوزن: ${(critere.poids*100).toFixed(0)}%</small>
+                    </td>
+                `;
+                
+                domaines.forEach(domaine => {
+                    const valeur = details[domaine][critere.key];
+                    html += `<td style="padding: 10px; text-align: center; background: ${couleurs[domaine]}">
+                        ${valeur}
+                    </td>`;
+                });
+                
+                tr.innerHTML = html;
+                tableBody.appendChild(tr);
+            });
+            
+            // إضافة صف للنتائج الإجمالية
+            const trTotal = document.createElement('tr');
+            trTotal.style.fontWeight = 'bold';
+            trTotal.style.background = '#f8f9fa';
+            
+            let htmlTotal = '<td style="padding: 10px;">النتيجة الإجمالية</td>';
+            
+            domaines.forEach(domaine => {
+                // حساب النتيجة الإجمالية لكل مجال
+                const scoreTotal = Math.round(
+                    details[domaine].competences * poids.competences +
+                    details[domaine].emploi * poids.emploi +
+                    details[domaine].interet * poids.interet +
+                    details[domaine].creativite * poids.creativite
+                );
+                
+                htmlTotal += `<td style="padding: 10px; text-align: center; background: ${couleurs[domaine]}">
+                    ${scoreTotal}/100
+                </td>`;
+            });
+            
+            trTotal.innerHTML = htmlTotal;
+            tableBody.appendChild(trTotal);
+        }
+
+        function afficherRecommandation(scores, domaines) {
+            const recommandation = document.getElementById('recommandation');
+            
+            // العثور على أفضل نتيجة
+            let meilleurDomaine = domaines[0];
+            let meilleurScore = scores[domaines[0]];
+            
+            domaines.forEach(domaine => {
+                if (scores[domaine] > meilleurScore) {
+                    meilleurScore = scores[domaine];
+                    meilleurDomaine = domaine;
+                }
+            });
+            
+            // رسائل مخصصة لكل مجال
+            const messages = {
+                'الأدب': {
+                    titre: '🎭 ملفك الشخصي يميل نحو الآداب والعلوم الإنسانية',
+                    description: 'تتفوق في التواصل والتحليل النصي والإبداع الأدبي.',
+                    pointsForts: 'التعبير الكتابي، التحليل النقدي، الإبداع الأدبي'
+                },
+                'العلوم': {
+                    titre: '🔭 ملفك الشخصي موجه نحو العلوم الأساسية',
+                    description: 'لديك عقل تحليلي ومنهجي مناسب للبحث العلمي.',
+                    pointsForts: 'التفكير المنطقي، الدقة المنهجية، التحليل الكمي'
+                },
+                'التقنية': {
+                    titre: '⚙️ ملفك الشخصي يتوافق مع المجالات التقنية والتطبيقية',
+                    description: 'أنت عملي ولديك حس بالتطبيقات الملموسة وحل المشكلات.',
+                    pointsForts: 'البراغماتية، الحس العملي، حل المشكلات التقنية'
+                },
+                'الفن': {
+                    titre: '🎨 ملفك الشخصي فني وإبداعي',
+                    description: 'لديك حساسية فنية متطورة وقدرة كبيرة على التعبير الإبداعي.',
+                    pointsForts: 'الإبداع، الحس الجمالي، التعبير الفني، الخيال'
+                }
+            };
+            
+            const msg = messages[meilleurDomaine];
+            
+            // توليد HTML التوصية
+            recommandation.innerHTML = `
+                <div style="font-size: 1.5em; margin-bottom: 10px;">✨ التوصية الرئيسية: ${meilleurDomaine}</div>
+                <div style="margin-bottom: 10px;">${msg.titre}</div>
+                <div style="margin-bottom: 15px; font-size: 0.9em;">${msg.description}</div>
+                <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+                    <strong>النقاط القوية:</strong> ${msg.pointsForts}
+                </div>
+                <div style="font-size: 0.8em; opacity: 0.9; display: flex; justify-content: space-around; flex-wrap: wrap;">
+                    ${domaines.map(d => `<span>${d}: ${scores[d]}</span>`).join(' | ')}
+                </div>
+            `;
+        }
+    </script>
 </body>
 </html>
